@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MAHI — Multimodal Animal Health Informatics</title>
+<meta name="description" content="Multimodal Animal Health Informatics (MAHI) is a multidisciplinary research community at the intersection of computer science, clinical veterinary medicine, and health informatics at the University of Wisconsin–Madison. Building AI for patients who can't tell us what's wrong.">
+
+<!-- Absolute URLs below point at the live Pages site; link previews need them. -->
+<link rel="canonical" href="https://brundage-vail.github.io/MAHI/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brundage-vail.github.io/MAHI/">
+<meta property="og:site_name" content="MAHI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MAHI — Multimodal Animal Health Informatics">
+<meta property="og:description" content="Building AI for patients who can't tell us what's wrong. A multidisciplinary research community at the University of Wisconsin–Madison, at the intersection of computer science, clinical veterinary medicine, and health informatics.">
+<meta property="og:image" content="https://brundage-vail.github.io/MAHI/img/hero-modalities.jpg">
+<meta property="og:image:width" content="2785">
+<meta property="og:image:height" content="460">
+<meta property="og:image:alt" content="Six research images side by side: a genome embedding scatter, a stained tissue tile, a three-dimensional specimen reconstruction, a segmented retinal scan, a facial landmark graph on video, and an infrared camera-trap frame.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MAHI — Multimodal Animal Health Informatics">
+<meta name="twitter:description" content="Building AI for patients who can't tell us what's wrong. A multidisciplinary research community at the University of Wisconsin–Madison, at the intersection of computer science, clinical veterinary medicine, and health informatics.">
+<meta name="twitter:image" content="https://brundage-vail.github.io/MAHI/img/hero-modalities.jpg">
+
+<meta name="theme-color" content="#FBFAF9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C5050C'/%3E%3Cpath d='M8 24V8h5l3 7 3-7h5v16h-4v-9.5l-2.5 6h-3l-2.5-6V24z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --bg:        #FBFAF9;
+    --surface:   #F4F2EF;
+    --ink:       #1C1B1A;
+    --ink-soft:  #4A4744;
+    --muted:     #5E5B56;
+    --rule:      #E2DED8;
+    --rule-soft: #ECE8E2;
+    --accent:    #C5050C;
+    --dark:      #0E0E0D;
+
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+             "Times New Roman", Times, serif;
+
+    --measure: 68ch;
+    --gutter: clamp(1.25rem, 5vw, 2.5rem);
+    --bar-h: 3.25rem;
+
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* ---------- links ---------- */
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  a:focus { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  a:focus:not(:focus-visible) { outline: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--bg);
+    color: var(--ink);
+    padding: .65rem 1rem;
+    border: 1px solid var(--rule);
+    z-index: 20;
+  }
+  .skip:focus { left: .5rem; top: .5rem; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- layout ---------- */
+
+  .wrap {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .prose { max-width: var(--measure); }
+  .prose p { margin: 0 0 1.15rem; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* ---------- sticky header bar ---------- */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--bar-h);
+  }
+
+  .mark {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    letter-spacing: .09em;
+    color: var(--ink);
+    text-decoration: none;
+    flex: none;
+  }
+  .mark:hover { color: var(--accent); }
+
+  .bar nav {
+    display: flex;
+    gap: clamp(.7rem, 3.2vw, 1.6rem);
+  }
+
+  .bar nav a {
+    font-size: .82rem;
+    letter-spacing: .01em;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .bar nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding-block: clamp(3rem, 9vw, 5.5rem) clamp(2.5rem, 7vw, 4rem);
+  }
+
+  /* slot for the MAHI mark once it exists — unused until the <img> in the
+     hero comment is enabled */
+  .hero-logo {
+    width: clamp(3.25rem, 8vw, 4.5rem);
+    height: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  /* the acronym sits above the title; the same cardinal picks out the four
+     initials in the title below, so the link between them is visual */
+  .acronym {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1;
+    letter-spacing: .38em;
+    color: var(--accent);
+    margin: 0 0 1.1rem;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 6.4vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: .005em;
+    margin: 0 0 1.1rem;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  h1 .ini { color: var(--accent); }
+
+  .affil {
+    font-size: .95rem;
+    color: var(--muted);
+    margin: 0 0 2rem;
+  }
+
+  .tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  /* ---------- full-bleed image band ---------- */
+
+  .band {
+    margin: 0;
+    border-block: 1px solid var(--rule);
+  }
+  /* the tint sits on the image itself, so the caption below stays on page
+     background and keeps its contrast */
+  .band picture { display: block; }
+  .band img { width: 100%; background: var(--dark); }
+  .band-light img { background: #FFFFFF; }
+
+  /* a band used inside a section rather than directly after the hero */
+  .band-in { margin-block: 1.75rem 0; }
+
+  /* the caption carries .wrap for its left edge, so the line-length cap has to
+     live on an inner element — putting max-width here would let the auto
+     margins re-centre the caption independently of the rest of the page */
+  .band figcaption {
+    padding-block: .85rem 1rem;
+    font-size: .8rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .band figcaption .cap { display: block; max-width: 74ch; }
+
+  /* ---------- sections ---------- */
+
+  section {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(2.5rem, 7vw, 3.75rem);
+    scroll-margin-top: calc(var(--bar-h) + 1rem);
+  }
+  section:first-of-type { border-top: 0; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin: 0 0 1.25rem;
+  }
+
+  /* short cardinal rule above every section heading — echoes the hero accent */
+  h2::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: .9rem;
+  }
+
+  h3 {
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 .35rem;
+    color: var(--ink);
+  }
+
+  .lede { color: var(--ink); }
+  .prose p + p { color: var(--ink-soft); }
+
+  /* ---------- focus areas ---------- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: .925rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* ---------- figure plates ---------- */
+
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+  }
+
+  .plate {
+    margin: 0;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .plate img { width: 100%; }
+
+  /* the two side-by-side plates share one frame height so their captions line up.
+     `contain` avoids cropping the figures; each letterbox colour is set to match
+     its own image background, so the bars are invisible. */
+  .figures .plate:not(.fig-wide) img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+  .plate-light img { background: #FFFFFF; }
+  .plate-dark  img { background: var(--dark); }
+
+  .plate figcaption {
+    padding: .8rem 1rem 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: .82rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .plate figcaption b,
+  .band figcaption b {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .25rem;
+  }
+
+  .credit {
+    margin: 1.25rem 0 0;
+    font-size: .8rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  /* ---------- who's involved ---------- */
+
+  .affiliations {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .affiliations li {
+    border-bottom: 1px solid var(--rule-soft);
+    padding: .6rem .25rem;
+    font-size: .925rem;
+    color: var(--muted);
+  }
+
+  /* ---------- get involved ---------- */
+
+  .contact {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .35rem 1.5rem;
+    max-width: var(--measure);
+  }
+
+  .contact dt {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .085em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .contact dd {
+    margin: 0 0 1.15rem;
+    overflow-wrap: anywhere;
+  }
+  .contact dd:last-of-type { margin-bottom: 0; }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-block: 2.25rem 3rem;
+  }
+
+  footer p {
+    margin: 0;
+    max-width: var(--measure);
+    font-size: .875rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ---------- >=700px ---------- */
+
+  @media (min-width: 700px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fig-wide { grid-column: 1 / -1; }
+    .affiliations { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    .contact { grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; }
+    .contact dt { padding-top: .15rem; }
+    .contact dd { margin-bottom: .5rem; }
+  }
+
+  /* the container is wide enough here to spread the short-form grids out
+     rather than stretching four cards across two very wide columns */
+  @media (min-width: 1000px) {
+    .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .affiliations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .skip, .hero-rule, .site-header { display: none; }
+    a { color: var(--ink); }
+    section, footer, .plate { border-color: #ccc; }
+  }
+</style>
+</head>
+
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="mark" href="#top">MAHI</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#fall">Fall 2026</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="hero">
+  <div class="wrap">
+    <!-- When the MAHI mark exists, drop it in above the acronym and delete this
+         comment:
+         <img class="hero-logo" src="img/mahi-mark.svg" width="72" height="72" alt="">
+         .hero-logo is already styled below. Replace the inline SVG favicon in
+         <head> at the same time. -->
+    <p class="acronym">MAHI</p>
+    <h1><span class="ini">M</span>ultimodal <span class="ini">A</span>nimal <span class="ini">H</span>ealth <span class="ini">I</span>nformatics</h1>
+    <p class="affil">University of Wisconsin–Madison</p>
+    <p class="tagline">Building AI for patients who can't tell us what's wrong.</p>
+  </div>
+</div>
+
+<figure class="band band-light">
+  <!-- below 700px a six-across strip is a sliver, so it stacks 3 + 3 -->
+  <picture>
+    <source media="(max-width: 699px)" srcset="img/hero-modalities-narrow.jpg"
+            width="1390" height="925">
+    <img src="img/hero-modalities.jpg" width="2785" height="460" decoding="async"
+         alt="Six research images side by side: a scatter of coloured points from a genome embedding, a pink and purple stained tissue tile, a three-dimensional reconstruction of a heart specimen on black, a retinal scan with vessels traced in green and the optic disc outlined in orange, a facial landmark graph drawn in cyan over a video frame of a dog, and an infrared night camera-trap frame of a deer.">
+  </picture>
+  <figcaption class="wrap"><span class="cap">
+    From molecules to populations — genome embeddings, histopathology, gross
+    specimens, clinical imaging, behaviour, and wildlife surveillance.
+  </span></figcaption>
+</figure>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">About</h2>
+      <div class="prose">
+        <p class="lede">MAHI is a multidisciplinary research community at the intersection of computer science, clinical veterinary medicine, and health informatics.</p>
+        <p>Frontier clinical AI has been built almost entirely around human patients. MAHI works to close that gap — adapting modern methods to the species-specific biological constraints of animal patients, and bringing companion, production, and wildlife animal health problems to the AI research community in a form it can work with.</p>
+        <p>We synthesize multimodal data — genomic, imaging, clinical, and environmental health signals — into informatics frameworks supporting early disease detection, wildlife surveillance, and clinical decision support, with an emphasis on transparent, safety-first systems that improve outcomes for companion, wildlife, and production animals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus" aria-labelledby="focus-h">
+    <div class="wrap">
+      <h2 id="focus-h">Focus areas</h2>
+      <ul class="cards">
+        <li class="card">
+          <h3>Clinical &amp; companion animal</h3>
+          <p>Decision support, diagnostics, clinical records.</p>
+        </li>
+        <li class="card">
+          <h3>Production &amp; dairy systems</h3>
+          <p>Herd-scale monitoring and early detection.</p>
+        </li>
+        <li class="card">
+          <h3>Wildlife &amp; population health</h3>
+          <p>Surveillance under sparse, opportunistic sampling.</p>
+        </li>
+        <li class="card">
+          <h3>Trustworthy AI</h3>
+          <p>Evaluation, validation, and transparency for animal health.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The section heading, its introduction, and the credit line at the end are new
+       copy, not from the source document. Figure captions are drawn from the source
+       slide decks. Edit or remove any of it. -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">The kind of work</h2>
+      <div class="prose">
+        <p class="lede">Animal health data arrives in many forms — camera-trap frames, video, whole genomes, whole-slide images, gross specimens, and clinical imaging. The examples below reflect the data currently at hand, not the boundaries of what the group is interested in.</p>
+      </div>
+    </div>
+
+    <figure class="band band-in band-light">
+      <!-- below 700px the six-across strip is too small to read, so it stacks 3 + 3 -->
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/fig-deer-narrow.jpg"
+                width="750" height="468">
+        <img src="img/fig-deer.jpg" width="1500" height="343" loading="lazy" decoding="async"
+             alt="Six white-tailed deer photographed by camera traps, ordered by model score from 0.05 to 0.90. The first three are outlined in blue and labelled not low; the last three are outlined in orange and red and labelled flag, low. A blue-to-red colour bar marks the flag threshold at 0.50.">
+      </picture>
+      <figcaption class="wrap"><span class="cap">
+        <b>Wildlife surveillance</b>
+        Body-condition scoring on Snapshot Wisconsin camera-trap frames. Each usable frame
+        gets a probability that the animal is in low condition, and anything past the
+        threshold is flagged for a person to look at. It surfaces suspects for review;
+        it does not diagnose.
+      </span></figcaption>
+    </figure>
+
+    <div class="wrap">
+      <div class="figures">
+
+        <figure class="plate plate-dark">
+          <img src="img/fig-doggraph.jpg" width="950" height="704" loading="lazy" decoding="async"
+               alt="A video frame of a German shepherd's face with a facial landmark graph drawn over it: red nodes joined by bright cyan anatomical contours, fainter orange shared-muscle edges, and purple square super-nodes at the ears and pose reference.">
+          <figcaption>
+            <b>Behaviour</b>
+            A facial landmark graph tracked frame by frame through video. Cyan edges follow
+            anatomical contours, fainter edges encode shared musculature. Scoring is gated
+            on pose and landmark uncertainty — frames it cannot read are abstained on rather
+            than guessed.
+          </figcaption>
+        </figure>
+
+        <figure class="plate plate-light">
+          <img src="img/fig-umap.jpg" width="900" height="815" loading="lazy" decoding="async"
+               alt="A UMAP scatter plot of canine genome embeddings. Thousands of small coloured points form arcs and lobes, with one large tightly clustered blue group at the upper right.">
+          <figcaption>
+            <b>Genomics</b>
+            A genome foundation model trained on 14,478 canine genomes across 386 breeds.
+            Each point is one animal, coloured by breed — the model was never shown a
+            breed label.
+          </figcaption>
+        </figure>
+
+        <figure class="plate plate-dark">
+          <img src="img/fig-splat.jpg" width="900" height="677" loading="lazy" decoding="async"
+               alt="A three-dimensional reconstruction of a gross heart specimen rendered against a black background, with great vessels visible at the top.">
+          <figcaption>
+            <b>Gross pathology</b>
+            Gaussian splatting of a gross specimen — photographed from every angle, then
+            reconstructed as a 3D model that can be rotated, relit, and measured after the
+            specimen itself is gone.
+          </figcaption>
+        </figure>
+
+        <figure class="plate plate-light">
+          <img src="img/fig-wsi.jpg" width="900" height="906" loading="lazy" decoding="async"
+               alt="Four pale lavender tissue sections on a whole-slide image, scattered with small yellow and orange dots marking where a classifier placed attention, densest over the darker tumour regions.">
+          <figcaption>
+            <b>Whole-slide imaging</b>
+            Where a slide-level classifier places its weight as it traverses a whole-slide
+            image. Attention concentrates over the darker tumour regions rather than
+            spreading evenly across the tissue.
+          </figcaption>
+        </figure>
+
+        <figure class="plate fig-wide plate-dark">
+          <img src="img/fig-retina.jpg" width="1600" height="407" loading="lazy" decoding="async"
+               alt="Four panels of a retinal imaging pipeline: an acquired infrared en-face frame, the same frame with vessels and the optic disc segmented, a region of interest anchored to the disc in disc-diameter units, and the extracted vascular skeleton with density, fractal dimension, length and calibre measurements.">
+          <figcaption>
+            <b>Clinical imaging</b>
+            Retinal vascular structure measured in awake animals, where the eye moves
+            between frames. Segment, anchor the region to the optic disc, measure every
+            frame, then average.
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <p class="credit">Figures from research at the UW School of Veterinary Medicine.</p>
+    </div>
+  </section>
+
+  <section id="fall" aria-labelledby="fall-h">
+    <div class="wrap">
+      <h2 id="fall-h">Fall 2026</h2>
+      <div class="prose">
+        <p class="lede">MAHI's first semester is focused on community building. We are convening researchers from veterinary medicine, animal and dairy sciences, wildlife health, computer science, and informatics through a kickoff networking lunch, a biweekly problem-and-methods lunch series, and a half-day ideation workshop.</p>
+        <p>If you work on animal health data, or on methods that might apply to it, we'd like to hear from you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="involved" aria-labelledby="involved-h">
+    <div class="wrap">
+      <h2 id="involved-h">Who's involved</h2>
+      <div class="prose">
+        <p class="lede">Participants come from across the UW–Madison campus and partner organizations, including:</p>
+      </div>
+      <!-- Replace each placeholder below with a real department, school, or partner
+           organization. Add or delete <li> rows as needed. -->
+      <ul class="affiliations">
+        <li>[Department, school, or center]</li>
+        <li>[Department, school, or center]</li>
+        <li>[Department, school, or center]</li>
+        <li>[Department, school, or center]</li>
+        <li>[Partner organization]</li>
+        <li>[Partner organization]</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Get involved</h2>
+      <dl class="contact">
+        <dt>Email</dt>
+        <dd><a href="mailto:Brundage2@wisc.edu">Brundage2@wisc.edu</a></dd>
+
+        <dt>Mailing list</dt>
+        <dd><a href="https://docs.google.com/forms/d/e/1FAIpQLSd4Tjiu-GQPGGU1jVwFCfA75kvFVDQAT4g6qLtQljZpSnbkGQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Sign up form<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MAHI is based at the University of Wisconsin–Madison. Supported by the RISE-AI Collaboration HQ at the Data Science Institute. © 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
