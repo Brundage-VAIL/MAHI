@@ -27,13 +27,9 @@ Pushing to `main` afterwards redeploys automatically.
 
 ## Before you publish
 
-- **Who's involved** — replace the `[Department, school, or center]` and
-  `[Partner organization]` list items with real affiliations. Add or delete
-  `<li>` rows as needed.
-- **`https://USERNAME.github.io/REPO/`** — appears four times in `<head>`
-  (canonical, `og:url`, `og:image`, `twitter:image`). Swap in the real Pages
-  URL. The two image tags in particular need an absolute URL or Slack and
-  email previews will show no thumbnail.
+- **Who's involved** — currently lists the two School of Veterinary Medicine
+  departments. Add an `<li>` per group as they join; the optional
+  `<span class="unit">` line carries the parent school or institution.
 - **Figure credits** — the images are cropped from internal slide decks and a
   working video. Check that each is cleared for public posting, and that
   `Figures from research at the UW School of Veterinary Medicine.`
@@ -87,8 +83,7 @@ or `fig-deer.jpg`, regenerate the matching `-narrow` file or drop that
   `--measure` (68ch) so lines stay readable while figures and card grids use
   the full width.
 - Layout is single-column below 700px. At 700px the plates, affiliations and
-  contact block go two-column; at 1000px the focus cards go four-across and
-  the affiliations three-across.
+  contact block go two-column; at 1000px the focus cards go four-across.
 - The four side-by-side plates share an `aspect-ratio: 4 / 3` frame with
   `object-fit: contain`, so their captions line up regardless of the source
   image proportions. Each plate's letterbox color is set to match its own

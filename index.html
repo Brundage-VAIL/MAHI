@@ -370,13 +370,20 @@
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
+    max-width: 48rem;
     border-top: 1px solid var(--rule-soft);
   }
 
   .affiliations li {
     border-bottom: 1px solid var(--rule-soft);
-    padding: .6rem .25rem;
-    font-size: .925rem;
+    padding: .7rem .25rem;
+    font-size: .95rem;
+    color: var(--ink-soft);
+  }
+
+  .affiliations .unit {
+    display: block;
+    font-size: .85rem;
     color: var(--muted);
   }
 
@@ -435,7 +442,6 @@
      rather than stretching four cards across two very wide columns */
   @media (min-width: 1000px) {
     .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .affiliations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   @media print {
@@ -637,15 +643,12 @@
       <div class="prose">
         <p class="lede">Participants come from across the UW–Madison campus and partner organizations, including:</p>
       </div>
-      <!-- Replace each placeholder below with a real department, school, or partner
-           organization. Add or delete <li> rows as needed. -->
+      <!-- Add a <li> per department, school, or partner organization as they join.
+           The <span class="unit"> line is optional — use it for the parent school
+           or institution when the name alone would be ambiguous. -->
       <ul class="affiliations">
-        <li>[Department, school, or center]</li>
-        <li>[Department, school, or center]</li>
-        <li>[Department, school, or center]</li>
-        <li>[Department, school, or center]</li>
-        <li>[Partner organization]</li>
-        <li>[Partner organization]</li>
+        <li>Department of Surgical Sciences<span class="unit">School of Veterinary Medicine</span></li>
+        <li>Department of Medical Sciences<span class="unit">School of Veterinary Medicine</span></li>
       </ul>
     </div>
   </section>
